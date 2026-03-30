@@ -1,0 +1,16 @@
+DROP DATABASE IF EXISTS Task_db;
+CREATE DATABASE Task_db;
+USE Task_db;
+
+-- USERS
+DROP TABLE IF EXISTS Task_db;
+CREATE TABLE Tasks (
+    TasksID INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(100) NOT NULL,
+    description TEXT,
+    status ENUM('TODO','IN_PROGRESS','DONE','CANCELLED') DEFAULT 'TODO',
+    ProjectsID INT UNSIGNED,
+    assigned_to INT UNSIGNED,
+    due_date DATE,
+    created_at DATETIME DEFAULT NOW()
+);
